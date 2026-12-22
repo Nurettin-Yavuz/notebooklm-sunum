@@ -232,7 +232,7 @@ body {
   max-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 /* Zarif Kademeli Giriş (Stagger) */
@@ -318,10 +318,62 @@ body {
   justify-content: space-between;
 }
 
+.cover-hero-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 36px;
+}
+
 .cover-main {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+}
+
+.cover-figure {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-paper);
+  aspect-ratio: 4 / 3;
+  max-height: 310px;
+  width: 100%;
+}
+
+.cover-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.cover-figure:hover img {
+  transform: scale(1.03);
+}
+
+/* Panoramik Editöryal Görsel Şeridi (Slayt 5, 7, 8) */
+.slide-banner {
+  width: 100%;
+  height: clamp(135px, 21vh, 195px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-paper);
+}
+
+.slide-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.slide-banner:hover img {
+  transform: scale(1.02);
 }
 
 .roster-grid {
@@ -644,10 +696,10 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 26px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .wf-head {
@@ -821,10 +873,10 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 28px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .media-top {
@@ -937,10 +989,10 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 26px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .uc-tag {
@@ -1154,6 +1206,7 @@ body {
     align-items: flex-start;
   }
 
+  .cover-hero-split,
   .roster-grid,
   .editorial-split,
   .format-grid,
