@@ -353,7 +353,7 @@ body {
   transform: scale(1.03);
 }
 
-/* Panoramik Editöryal Görsel Şeridi (Slayt 5, 7, 8) */
+/* Panoramik Editöryal Görsel Şeridi */
 .slide-banner {
   width: 100%;
   height: clamp(135px, 21vh, 195px);
@@ -426,7 +426,7 @@ body {
   line-height: 1.45;
 }
 
-/* ==================== SLAYT 2 & 3: EDITÖRYAL İKİ SÜTUN ==================== */
+/* ==================== EDITÖRYAL İKİ SÜTUN ==================== */
 .editorial-split {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -471,7 +471,7 @@ body {
   line-height: 1.55;
 }
 
-/* Metrik Kartları (Slayt 2) */
+/* Metrik Kartları */
 .metrics-stack {
   display: flex;
   flex-direction: column;
@@ -508,7 +508,7 @@ body {
   line-height: 1.45;
 }
 
-/* Karşılaştırma Tablosu (Slayt 3) */
+/* Tablolar */
 .clean-table {
   width: 100%;
   border-collapse: collapse;
@@ -547,110 +547,167 @@ body {
   color: var(--ink);
 }
 
-/* Defter Alıntı Önizlemesi (Slayt 3) */
-.notebook-sheet {
-  background: var(--bg-card);
-  border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
+/* ==================== TEKNİK ÖZELLİKLER & FİYATLANDIRMA ==================== */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
-  box-shadow: 0 12px 30px -18px rgba(22, 22, 20, 0.14);
 }
 
-.sheet-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+.wide-span {
+  grid-column: span 2;
 }
 
-.sheet-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-.sheet-hint {
+.paper-card code,
+.workflow-step code,
+.ref-item code {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
-.sheet-query {
+  font-size: 0.8em;
   background: var(--bg-muted);
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 5px;
   color: var(--ink);
 }
 
-.sheet-response {
-  font-size: 0.93rem;
-  line-height: 1.65;
+.pricing-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 12px 14px;
+  font-size: 0.86rem;
+}
+
+.footnote-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
   color: var(--ink-secondary);
 }
 
-.cite-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin: 0 2px;
-  transition: all 0.2s ease;
-}
-
-.cite-tag.active,
-.cite-tag:hover {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.sheet-source {
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  padding: 12px 14px;
-  border-radius: 0 10px 10px 0;
+.live-demo-box {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-muted);
+  border: 1px dashed var(--line-strong);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.source-ref {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--accent);
+.live-demo-box p {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
 }
 
-.sheet-source p {
-  font-size: 0.85rem;
-  line-height: 1.5;
+.prompt-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+
+.prompt-box p {
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--ink);
+  line-height: 1.55;
 }
 
-/* ==================== SLAYT 4: KAYNAK FORMATLARI ==================== */
-.format-grid {
+.eval-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eval-card.muted-surface {
+  background: var(--bg-muted);
+}
+
+.eval-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.eval-card p {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.usecase-grid.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.usecase-grid.grid-4 .usecase-card {
+  padding: 16px 18px;
+}
+
+.usecase-grid.grid-4 .usecase-card h3 {
+  font-size: 1.45rem;
+}
+
+.usecase-grid.grid-4 .usecase-card p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ref-item {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: 44px 1fr;
+  align-items: start;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.ref-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.ref-item strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 3px;
+}
+
+.ref-item p {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
 }
 
 .paper-card {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 22px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -685,7 +742,7 @@ body {
   line-height: 1.55;
 }
 
-/* ==================== SLAYT 5: 3 ADIMLI AKIŞ ==================== */
+/* ==================== 3 ADIMLI AKIŞ ==================== */
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -734,7 +791,7 @@ body {
   line-height: 1.6;
 }
 
-/* ==================== SLAYT 6: STÜDYO ÜRETİM ARAÇLARI ==================== */
+/* ==================== STÜDYO & PROMPT VİTRİNİ ==================== */
 .studio-layout {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
@@ -794,7 +851,7 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  padding: 30px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -808,21 +865,7 @@ body {
   letter-spacing: 0.06em;
 }
 
-.studio-detail h3 {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.studio-detail p {
-  font-size: 0.96rem;
-  color: var(--ink-secondary);
-  line-height: 1.6;
-}
-
 .detail-output {
-  margin-top: 6px;
   padding: 16px 18px;
   border-radius: 10px;
   background: var(--bg-muted);
@@ -841,12 +884,13 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .detail-output li {
   font-size: 0.88rem;
   color: var(--ink);
+  line-height: 1.5;
   padding-left: 14px;
   position: relative;
 }
@@ -862,7 +906,7 @@ body {
   background: var(--accent);
 }
 
-/* ==================== SLAYT 7: SESLİ VE VİDEO ÖZET ==================== */
+/* ==================== SESLİ VE VİDEO ÖZET ==================== */
 .media-compare {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -936,27 +980,27 @@ body {
 
 .media-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-size: 1.8rem;
   font-weight: 400;
   line-height: 1.15;
 }
 
 .media-card > p {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .media-bullets {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-top: 4px;
 }
 
 .media-bullets li {
-  font-size: 0.89rem;
+  font-size: 0.88rem;
   color: var(--ink-secondary);
   line-height: 1.5;
   padding-left: 14px;
@@ -978,7 +1022,7 @@ body {
   color: var(--ink);
 }
 
-/* ==================== SLAYT 8 & 9: KULLANIM ALANLARI VE DENGE ==================== */
+/* ==================== KULLANIM ALANLARI & ETİK ==================== */
 .usecase-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1004,14 +1048,14 @@ body {
 
 .usecase-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   font-weight: 400;
 }
 
 .usecase-card > p {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .uc-scenario {
@@ -1028,62 +1072,7 @@ body {
   color: var(--ink);
 }
 
-.dual-columns {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-
-.dual-box {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.dual-box.muted-surface {
-  background: var(--bg-muted);
-}
-
-.dual-box h3 {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 400;
-}
-
-.editorial-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.editorial-list li {
-  font-size: 0.92rem;
-  color: var(--ink-secondary);
-  line-height: 1.55;
-  padding-left: 16px;
-  position: relative;
-}
-
-.editorial-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 9px;
-  width: 6px;
-  height: 1.5px;
-  background: var(--accent);
-}
-
-.editorial-list strong {
-  color: var(--ink);
-}
-
-/* ==================== SLAYT 10: KAPANIŞ ==================== */
+/* ==================== KAPANIŞ ==================== */
 .closing-frame {
   height: 100%;
   justify-content: space-between;
@@ -1209,13 +1198,17 @@ body {
   .cover-hero-split,
   .roster-grid,
   .editorial-split,
-  .format-grid,
+  .tech-grid,
   .workflow-grid,
   .studio-layout,
   .media-compare,
   .usecase-grid,
-  .dual-columns {
+  .usecase-grid.grid-4 {
     grid-template-columns: 1fr;
+  }
+
+  .wide-span {
+    grid-column: auto;
   }
 
   .bottom-nav {

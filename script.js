@@ -8,58 +8,36 @@
   const btnNext = document.getElementById('btn-next');
   const btnFullscreen = document.getElementById('btn-fullscreen');
 
-  // Slayt 3: İnteraktif Alıntı Verileri
-  const citeData = {
-    1: {
-      ref: 'Kaynak [1] — Verimlilik_Raporu.pdf, Sayfa 14',
-      quote: '"Kaynak tabanlı yapay zeka asistanları kullanan ekipler, belge okuma ve literatür tarama süresini ortalama %60 kısalttı."',
-    },
-    2: {
-      ref: 'Kaynak [2] — Toplanti_Ozeti_2026.docx, Bölüm 2',
-      quote: '"Video ve ses kayıtlarının tek defterde otomatik özetlenmesi, ekip içi tekrar eden bilgilendirme toplantılarını belirgin şekilde azalttı."',
-    },
-  };
-
-  // Slayt 6: Stüdyo Üretim Araçları Verileri
-  const studioTools = {
-    slides: {
-      kicker: 'SUNUM HAZIRLAMA',
-      title: 'Sunum ve Slayt Taslağı Oluşturma',
-      desc: 'Yüklediğiniz rapor, makale veya ders notlarını analiz ederek bölüm başlıklarını, her slaytta yer alacak ana maddeleri ve anlatım sırasını saniyeler içinde hazırlar.',
+  // Slayt 7: Uygulamalı Kullanım Prompt / Girdi / Çıktı Verileri
+  const demoExamples = {
+    p1: {
+      input: 'GİRDİ: Ders_Notlari.pdf + YouTube Ders Videosu (42 dk)',
+      prompt: '"Yüklediğim PDF ve YouTube videosundaki temel kavramları 3 ana başlıkta özetle; her maddenin hangi kaynaktan geldiğini alıntı numarasıyla belirt."',
+      outLabel: 'Elde Edilen Çıktı (Doğrulanabilir Alıntılı)',
       points: [
-        'Slayt başlıkları ve alt konu dağılımı',
-        'Her slayt için 3-4 vurucu özet madde',
-        'Kaynak belgelerden seçilmiş kanıt ve veriler',
+        '1. Kaynak Temelli Çalışma [1]: Model yalnızca yüklenen 2 kaynağa dayanarak kavram tanımlarını hatasız özetledi.',
+        '2. Video & PDF Çaprazlaması [2]: YouTube videosundaki uygulama örneğini PDF içindeki teorik başlıkla doğrudan eşleştirdi.',
+        '3. Tıklanabilir Referans: [1] ve [2] numaralarına tıklandığında ilgili sayfa ve video zaman damgası anında açıldı.',
       ],
     },
-    mindmap: {
-      kicker: 'GÖRSEL KAVRAM HARİTASI',
-      title: 'İnteraktif Zihin Haritası (Mind Map)',
-      desc: 'Tüm kaynaklardaki ana kavramları ve alt başlıkları dallanan bir harita olarak çizer. Herhangi bir dala tıkladığınızda o başlıkla ilgili detaylı açıklamayı anında sohbete getirir.',
+    p2: {
+      input: 'GİRDİ: Aynı Defter (PDF + Resmî Dokümantasyon + YouTube)',
+      prompt: '"Bu kaynaklara göre 5 slaytlık bir sunum taslağı ve konuyu ölçen 5 adet kısa cevaplı sınav sorusu hazırla."',
+      outLabel: 'Elde Edilen Çıktı (Sunum Taslağı & Çalışma Rehberi)',
       points: [
-        'Büyük konuyu tek bakışta görebilme',
-        'Tıklanabilir alt başlıklarla derinleşme',
-        'Karmaşık ders ve raporlarda görsel hafıza desteği',
+        'Sunum Taslağı: Giriş, temel kavramlar, karşılaştırma, uygulama örneği ve sonuç şeklinde 5 düzenli slayt akışı üretildi.',
+        'Sınav Soruları: Her soru doğrudan yüklenen belgedeki anahtar kavramlara göre ve cevap anahtarıyla birlikte oluşturuldu.',
+        'Nota Dönüştürme: Çıktı tek tıkla Stüdyo notlarına kaydedilip düzenlenebilir hale getirildi.',
       ],
     },
-    study: {
-      kicker: 'SINAV VE TEKRAR HAZIRLIĞI',
-      title: 'Çalışma Rehberi (Study Guide)',
-      desc: 'Ders notlarınızdan ve kitap bölümlerinden otomatik olarak açık uçlu sınav soruları, kısa cevaplı testler ve temel kavramlar sözlüğü oluşturur.',
+    p3: {
+      input: 'GİRDİ: Stüdyo Paneli -> Zihin Haritası (Mind Map) Aracı',
+      prompt: 'Tek tıkla Stüdyo panelinden "Zihin Haritası Oluştur" komutu çalıştırıldı.',
+      outLabel: 'Elde Edilen Çıktı (İnteraktif Görsel Harita)',
       points: [
-        'Cevap anahtarlı örnek sınav soruları',
-        'Konuya özgü terimler ve tanımlar sözlüğü',
-        'Eksik kalınan noktalar için hızlı tekrar listesi',
-      ],
-    },
-    brief: {
-      kicker: 'RAPORLAMA VE KRONOLOJİ',
-      title: 'Brifing Dokümanı ve Zaman Çizelgesi',
-      desc: 'Uzun metinlerin ana fikrini yönetici özeti formatına getirir, sık sorulan soruları listeler ve belgelerdeki olayları tarih sırasına göre dizer.',
-      points: [
-        'Tek sayfada okunabilir yönetici özeti (Briefing Doc)',
-        'Otomatik Sık Sorulan Sorular (SSS) seti',
-        'Tarih ve olay odaklı kronolojik Zaman Çizelgesi',
+        'Otomatik Dallanma: Tüm kaynaklardaki ana konular merkez düğüm etrafında hiyerarşik alt dallara ayrıldı.',
+        'Tıklanabilir Keşif: Herhangi bir alt dala tıklandığında sohbet ekranında o konunun kaynaklı açıklaması açıldı.',
+        'Hızlı Tekrar: Karmaşık ders notları tek ekranda görsel olarak özetlendi.',
       ],
     },
   };
@@ -146,41 +124,26 @@
     }
   }, { passive: true });
 
-  // Slayt 3: Alıntı Butonları
-  const citeBtns = Array.from(document.querySelectorAll('.cite-tag'));
-  const citeRef = document.getElementById('cite-ref');
-  const citeQuote = document.getElementById('cite-quote');
+  // Slayt 7: Uygulama Prompt/Çıktı Sekmeleri
+  const demoTabs = Array.from(document.querySelectorAll('[data-demo]'));
+  const demoInput = document.getElementById('demo-input');
+  const demoPrompt = document.getElementById('demo-prompt');
+  const demoOutLabel = document.getElementById('demo-out-label');
+  const demoPoints = document.getElementById('demo-points');
 
-  citeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = citeData[btn.dataset.cite];
-      if (!item) return;
-      citeBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      citeRef.textContent = item.ref;
-      citeQuote.textContent = item.quote;
-    });
-  });
-
-  // Slayt 6: Stüdyo Sekmeleri
-  const stItems = Array.from(document.querySelectorAll('.st-item'));
-  const toolKicker = document.getElementById('tool-kicker');
-  const toolTitle = document.getElementById('tool-title');
-  const toolDesc = document.getElementById('tool-desc');
-  const toolPoints = document.getElementById('tool-points');
-
-  stItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const data = studioTools[item.dataset.tool];
+  demoTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const data = demoExamples[tab.dataset.demo];
       if (!data) return;
-      stItems.forEach((el) => el.classList.toggle('active', el === item));
-      toolKicker.textContent = data.kicker;
-      toolTitle.textContent = data.title;
-      toolDesc.textContent = data.desc;
-      toolPoints.innerHTML = '';
+      demoTabs.forEach((el) => el.classList.toggle('active', el === tab));
+      demoInput.textContent = data.input;
+      demoPrompt.textContent = data.prompt;
+      demoOutLabel.textContent = data.outLabel;
+      demoPoints.innerHTML = '';
       data.points.forEach((pt) => {
         const li = document.createElement('li');
         li.textContent = pt;
-        toolPoints.appendChild(li);
+        demoPoints.appendChild(li);
       });
     });
   });
