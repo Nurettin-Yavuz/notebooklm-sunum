@@ -1,66 +1,72 @@
 (() => {
   const slides = Array.from(document.querySelectorAll('.slide'));
-  const chapterPills = Array.from(document.querySelectorAll('.chapter-pill'));
-  const gotoButtons = Array.from(document.querySelectorAll('[data-goto]'));
-  const dockDotsContainer = document.getElementById('dock-dots');
-  const slideFraction = document.getElementById('slide-fraction');
+  const chapterBtns = Array.from(document.querySelectorAll('.ch-btn'));
+  const gotoBtns = Array.from(document.querySelectorAll('[data-goto]'));
+  const progressFill = document.getElementById('progress-fill');
+  const slideCounter = document.getElementById('slide-counter');
   const btnPrev = document.getElementById('btn-prev');
   const btnNext = document.getElementById('btn-next');
   const btnFullscreen = document.getElementById('btn-fullscreen');
 
-  // Slayt 3: İnteraktif Kaynak Alıntısı Verileri
+  // Slayt 3: İnteraktif Alıntı Verileri
   const citeData = {
     1: {
-      source: 'Kaynak [1] • Arastirma_Raporu.pdf (Sayfa 14)',
-      text: '"Otomatik kaynak özetleme kullanan ekipler, literatür ve belge inceleme süresini ortalama %60 kısalttı."',
+      ref: 'Kaynak [1] — Verimlilik_Raporu.pdf, Sayfa 14',
+      quote: '"Kaynak tabanlı yapay zeka asistanları kullanan ekipler, belge okuma ve literatür tarama süresini ortalama %60 kısalttı."',
     },
     2: {
-      source: 'Kaynak [2] • Ekip_Verimlilik_Notu.docx (Bölüm 3)',
-      text: '"Tüm toplantı ve dokümanların tek defterde toplanması, ekipler arası bilgi tutarsızlığını belirgin şekilde azalttı."',
+      ref: 'Kaynak [2] — Toplanti_Ozeti_2026.docx, Bölüm 2',
+      quote: '"Video ve ses kayıtlarının tek defterde otomatik özetlenmesi, ekip içi tekrar eden bilgilendirme toplantılarını belirgin şekilde azalttı."',
     },
   };
 
-  // Slayt 6: İnteraktif Studio Önizleme Verileri
-  const studioData = {
-    guide: {
-      kicker: 'OTOMATİK ÇIKTI ÖNİZLEMESİ',
+  // Slayt 6: Stüdyo Üretim Araçları Verileri
+  const studioTools = {
+    slides: {
+      kicker: 'SUNUM HAZIRLAMA',
+      title: 'Sunum ve Slayt Taslağı Oluşturma',
+      desc: 'Yüklediğiniz rapor, makale veya ders notlarını analiz ederek bölüm başlıklarını, her slaytta yer alacak ana maddeleri ve anlatım sırasını saniyeler içinde hazırlar.',
+      points: [
+        'Slayt başlıkları ve alt konu dağılımı',
+        'Her slayt için 3-4 vurucu özet madde',
+        'Kaynak belgelerden seçilmiş kanıt ve veriler',
+      ],
+    },
+    mindmap: {
+      kicker: 'GÖRSEL KAVRAM HARİTASI',
+      title: 'İnteraktif Zihin Haritası (Mind Map)',
+      desc: 'Tüm kaynaklardaki ana kavramları ve alt başlıkları dallanan bir harita olarak çizer. Herhangi bir dala tıkladığınızda o başlıkla ilgili detaylı açıklamayı anında sohbete getirir.',
+      points: [
+        'Büyük konuyu tek bakışta görebilme',
+        'Tıklanabilir alt başlıklarla derinleşme',
+        'Karmaşık ders ve raporlarda görsel hafıza desteği',
+      ],
+    },
+    study: {
+      kicker: 'SINAV VE TEKRAR HAZIRLIĞI',
       title: 'Çalışma Rehberi (Study Guide)',
-      desc: 'Yüklediğiniz tüm ders notlarından tek tıklamayla kısa cevaplı sınav soruları, deneme soruları ve temel kavramlar sözlüğü üretir.',
-      tags: ['10 Örnek Sınav Sorusu', 'Anahtar Kavramlar', 'Cevap Anahtarı'],
+      desc: 'Ders notlarınızdan ve kitap bölümlerinden otomatik olarak açık uçlu sınav soruları, kısa cevaplı testler ve temel kavramlar sözlüğü oluşturur.',
+      points: [
+        'Cevap anahtarlı örnek sınav soruları',
+        'Konuya özgü terimler ve tanımlar sözlüğü',
+        'Eksik kalınan noktalar için hızlı tekrar listesi',
+      ],
     },
     brief: {
-      kicker: 'HIZLI YÖNETİCİ ÖZETİ',
-      title: 'Brifing Dokümanı',
-      desc: 'Yüzlerce sayfalık rapor veya makalenin en kritik çıkarımlarını, temel argümanlarını ve sonuçlarını düzenli başlıklar halinde sunar.',
-      tags: ['Ana Temalar', 'Kritik Bulgular', 'Özet Sonuçlar'],
-    },
-    faq: {
-      kicker: 'SORU & CEVAP SETİ',
-      title: 'Sık Sorulan Sorular (SSS)',
-      desc: 'Konuya dair akla gelebilecek en önemli soruları belirler ve yalnızca kaynaklarınıza dayanan net yanıtlar oluşturur.',
-      tags: ['Otomatik Soru Listesi', 'Doğrulanmış Yanıtlar', 'Hızlı Tekrar'],
-    },
-    timeline: {
-      kicker: 'GÖRSEL VE KRONOLOJİK AKIŞ',
-      title: 'Zaman Çizelgesi & Zihin Haritası',
-      desc: 'Belgelerdeki olayları tarih sırasına dizer ve kavramlar arasındaki ilişkileri tek bakışta kavranacak görsel haritalara dönüştürür.',
-      tags: ['Kronolojik Sıra', 'Kavram İlişkileri', 'Görsel Hafıza'],
+      kicker: 'RAPORLAMA VE KRONOLOJİ',
+      title: 'Brifing Dokümanı ve Zaman Çizelgesi',
+      desc: 'Uzun metinlerin ana fikrini yönetici özeti formatına getirir, sık sorulan soruları listeler ve belgelerdeki olayları tarih sırasına göre dizer.',
+      points: [
+        'Tek sayfada okunabilir yönetici özeti (Briefing Doc)',
+        'Otomatik Sık Sorulan Sorular (SSS) seti',
+        'Tarih ve olay odaklı kronolojik Zaman Çizelgesi',
+      ],
     },
   };
 
   let currentIndex = 0;
 
-  // Alt Dock Noktalarını Oluştur
-  const dockDots = slides.map((_, idx) => {
-    const dot = document.createElement('button');
-    dot.className = 'dock-dot';
-    dot.setAttribute('aria-label', `Slayt ${idx + 1}`);
-    dot.addEventListener('click', () => goToSlide(idx));
-    dockDotsContainer.appendChild(dot);
-    return dot;
-  });
-
-  function formatNumber(n) {
+  function pad(n) {
     return String(n).padStart(2, '0');
   }
 
@@ -77,36 +83,30 @@
       }
     });
 
-    const activeSlide = slides[currentIndex];
-    const speakerKey = activeSlide.dataset.speaker || 'nurettin';
-    document.body.dataset.theme = speakerKey;
+    const chapter = slides[currentIndex].dataset.chapter || 'nurettin';
+    document.body.dataset.chapter = chapter;
 
-    slideFraction.textContent = `${formatNumber(currentIndex + 1)} / ${formatNumber(slides.length)}`;
+    slideCounter.textContent = `${pad(currentIndex + 1)} / ${pad(slides.length)}`;
+    progressFill.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
 
-    chapterPills.forEach((pill) => {
-      pill.classList.toggle('active', pill.dataset.speaker === speakerKey);
-    });
-
-    dockDots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === currentIndex);
+    chapterBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.chapter === chapter);
     });
 
     btnPrev.disabled = currentIndex === 0;
     btnNext.disabled = currentIndex === slides.length - 1;
   }
 
-  // Navigasyon Olayları
   btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
   btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
 
-  gotoButtons.forEach((btn) => {
+  gotoBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = Number(btn.dataset.goto);
       if (!Number.isNaN(target)) goToSlide(target);
     });
   });
 
-  // Tam Ekran
   btnFullscreen.addEventListener('click', () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen?.().catch(() => {});
@@ -115,24 +115,23 @@
     }
   });
 
-  // Klavye Kısayolları
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') {
-      event.preventDefault();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
       goToSlide(currentIndex + 1);
-    } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
-      event.preventDefault();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
       goToSlide(currentIndex - 1);
-    } else if (event.key === 'f' || event.key === 'F') {
+    } else if (e.key === 'f' || e.key === 'F') {
       btnFullscreen.click();
-    } else if (event.key === 'Home') {
+    } else if (e.key === 'Home') {
       goToSlide(0);
-    } else if (event.key === 'End') {
+    } else if (e.key === 'End') {
       goToSlide(slides.length - 1);
     }
   });
 
-  // Dokunmatik Kaydırma
+  // Dokunmatik kaydırma
   let touchStartX = 0;
   const deck = document.getElementById('deck');
   deck.addEventListener('touchstart', (e) => {
@@ -147,64 +146,42 @@
     }
   }, { passive: true });
 
-  // Slayt 3: Alıntı Butonları Etkileşimi
-  const citeBtns = Array.from(document.querySelectorAll('.cite-btn'));
-  const citeSourceName = document.getElementById('cite-source-name');
-  const citeSourceText = document.getElementById('cite-source-text');
+  // Slayt 3: Alıntı Butonları
+  const citeBtns = Array.from(document.querySelectorAll('.cite-tag'));
+  const citeRef = document.getElementById('cite-ref');
+  const citeQuote = document.getElementById('cite-quote');
 
   citeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.cite;
-      const item = citeData[key];
+      const item = citeData[btn.dataset.cite];
       if (!item) return;
       citeBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      citeSourceName.textContent = item.source;
-      citeSourceText.textContent = item.text;
+      citeRef.textContent = item.ref;
+      citeQuote.textContent = item.quote;
     });
   });
 
-  // Slayt 6: Studio Sekmeleri Etkileşimi
-  const studioTabs = Array.from(document.querySelectorAll('.studio-tab'));
-  const studioKicker = document.getElementById('studio-kicker');
-  const studioTitle = document.getElementById('studio-title');
-  const studioDesc = document.getElementById('studio-desc');
-  const studioTags = document.getElementById('studio-tags');
+  // Slayt 6: Stüdyo Sekmeleri
+  const stItems = Array.from(document.querySelectorAll('.st-item'));
+  const toolKicker = document.getElementById('tool-kicker');
+  const toolTitle = document.getElementById('tool-title');
+  const toolDesc = document.getElementById('tool-desc');
+  const toolPoints = document.getElementById('tool-points');
 
-  studioTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.dataset.studio;
-      const data = studioData[key];
+  stItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const data = studioTools[item.dataset.tool];
       if (!data) return;
-      studioTabs.forEach((t) => t.classList.toggle('active', t === tab));
-      studioKicker.textContent = data.kicker;
-      studioTitle.textContent = data.title;
-      studioDesc.textContent = data.desc;
-      studioTags.innerHTML = '';
-      data.tags.forEach((tag) => {
-        const span = document.createElement('span');
-        span.textContent = tag;
-        studioTags.appendChild(span);
+      stItems.forEach((el) => el.classList.toggle('active', el === item));
+      toolKicker.textContent = data.kicker;
+      toolTitle.textContent = data.title;
+      toolDesc.textContent = data.desc;
+      toolPoints.innerHTML = '';
+      data.points.forEach((pt) => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        toolPoints.appendChild(li);
       });
-    });
-  });
-
-  // Slayt 7: Podcast Sunucuları Sırayla Vurgulansın
-  const hostPills = Array.from(document.querySelectorAll('.host-pill'));
-  if (hostPills.length === 2) {
-    let activeHost = 0;
-    setInterval(() => {
-      activeHost = activeHost === 0 ? 1 : 0;
-      hostPills[0].classList.toggle('speaking', activeHost === 0);
-      hostPills[1].classList.toggle('speaking', activeHost === 1);
-    }, 3200);
-  }
-
-  // Spotlight Kart İmleç Takibi
-  document.querySelectorAll('.spotlight-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
 

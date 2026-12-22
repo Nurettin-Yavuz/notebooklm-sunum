@@ -3,58 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NotebookLM — Yeni Nesil Yapay Zeka Araştırma Asistanı</title>
+  <title>NotebookLM — Kaynak Odaklı Yapay Zeka Araştırma ve Üretim Aracı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-theme="nurettin">
-  <!-- Ambient Arka Plan Katmanı -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="grid-overlay"></div>
+<body data-chapter="nurettin">
+  <!-- Üst İlerleme Çizgisi -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
   </div>
 
-  <!-- Üst Minimal Durum Çubuğu -->
-  <header class="hud-top">
-    <div class="hud-brand">
-      <div class="logo-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          <path d="M9 7h6"/>
-          <path d="M9 11h4"/>
-        </svg>
-      </div>
-      <span class="brand-name">NotebookLM</span>
+  <!-- Üst Minimal Başlık Çubuğu -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-title">NotebookLM</span>
     </div>
 
-    <nav class="chapter-pills" aria-label="Bölüm geçişleri">
-      <button class="chapter-pill" data-goto="1" data-speaker="nurettin">
-        <span class="pill-dot"></span>
+    <nav class="chapter-nav" aria-label="Bölümler">
+      <button class="ch-btn" data-goto="1" data-chapter="nurettin">
+        <span class="ch-num">01</span>
         <span>Nurettin Yavuz</span>
       </button>
-      <button class="chapter-pill" data-goto="3" data-speaker="duygu">
-        <span class="pill-dot"></span>
+      <button class="ch-btn" data-goto="3" data-chapter="duygu">
+        <span class="ch-num">02</span>
         <span>Duygu Bebek</span>
       </button>
-      <button class="chapter-pill" data-goto="5" data-speaker="haci">
-        <span class="pill-dot"></span>
+      <button class="ch-btn" data-goto="5" data-chapter="haci">
+        <span class="ch-num">03</span>
         <span>Hacı M. Güleroğlu</span>
       </button>
-      <button class="chapter-pill" data-goto="7" data-speaker="irem">
-        <span class="pill-dot"></span>
+      <button class="ch-btn" data-goto="7" data-chapter="irem">
+        <span class="ch-num">04</span>
         <span>İrem Zülal Şeker</span>
       </button>
     </nav>
 
-    <div class="hud-right">
-      <span class="slide-fraction" id="slide-fraction">01 / 10</span>
-      <button class="hud-icon-btn" id="btn-fullscreen" aria-label="Tam ekran" title="Tam ekran (F)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <div class="topbar-tools">
+      <span class="slide-counter" id="slide-counter">01 / 10</span>
+      <button class="icon-btn" id="btn-fullscreen" title="Tam ekran (F)" aria-label="Tam ekran">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 3 21 3 21 9"/>
           <polyline points="9 21 3 21 3 15"/>
           <line x1="21" y1="3" x2="14" y2="10"/>
@@ -64,168 +54,106 @@
     </div>
   </header>
 
-  <!-- Ana Tam Ekran Sahne -->
+  <!-- Ana Sunum Alanı -->
   <main class="deck" id="deck">
 
     <!-- ==================== SLAYT 1: KAPAK ==================== -->
-    <section class="slide active" data-speaker="nurettin" data-speaker-label="Nurettin Yavuz">
-      <div class="slide-content cover-grid">
-        <div class="cover-left">
-          <div class="eyebrow-tag" data-anim="1">
-            <span class="pulse-dot"></span>
-            <span>Google Labs &bull; Gemini Destekli</span>
-          </div>
-
-          <h1 class="hero-title" data-anim="2">
-            Notebook<span class="text-gradient">LM</span>
-          </h1>
-
-          <p class="hero-desc" data-anim="3">
-            Bilgiyi aramakla vakit kaybetmek yerine, kendi kaynaklarınızla düşünen ve üreten yapay zeka çalışma arkadaşı.
-          </p>
-
-          <div class="cover-team" data-anim="4">
-            <button class="member-chip is-nurettin" data-goto="1">
-              <span class="chip-index">01</span>
-              <div class="chip-info">
-                <strong>Nurettin Yavuz</strong>
-                <span>Nedir ve Neden Farklı?</span>
-              </div>
-            </button>
-            <button class="member-chip is-duygu" data-goto="3">
-              <span class="chip-index">02</span>
-              <div class="chip-info">
-                <strong>Duygu Bebek</strong>
-                <span>Kaynaklar ve İşleyiş</span>
-              </div>
-            </button>
-            <button class="member-chip is-haci" data-goto="5">
-              <span class="chip-index">03</span>
-              <div class="chip-info">
-                <strong>Hacı Muhammet Güleroğlu</strong>
-                <span>Stüdyo ve Sesli Özet</span>
-              </div>
-            </button>
-            <button class="member-chip is-irem" data-goto="7">
-              <span class="chip-index">04</span>
-              <div class="chip-info">
-                <strong>İrem Zülal Şeker</strong>
-                <span>Kullanım Alanları ve Özet</span>
-              </div>
-            </button>
-          </div>
+    <section class="slide active" data-chapter="nurettin">
+      <div class="slide-frame cover-frame">
+        <div class="cover-top" data-stagger="1">
+          <span class="kicker">Google Labs &mdash; Gemini Tabanlı Araştırma Platformu</span>
+          <span class="mono-meta">Sunum &bull; 4 Bölüm</span>
         </div>
 
-        <!-- Sağ Tarafta Yüzen 3D Hisli Görsel Kompozisyon -->
-        <div class="cover-visual" data-anim="3" aria-hidden="true">
-          <div class="orbit-stage">
-            <div class="orbit-ring ring-outer"></div>
-            <div class="orbit-ring ring-inner"></div>
-            <div class="core-node">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-              </svg>
-              <span>Gemini Core</span>
-            </div>
+        <div class="cover-main">
+          <h1 class="display-title" data-stagger="2">
+            NotebookLM:<br>
+            <em>Kendi kaynaklarınızla düşünen</em><br>
+            araştırma ve üretim asistanı.
+          </h1>
 
-            <div class="float-card fc-1">
-              <span class="fc-tag">PDF</span>
-              <strong>Ders Notları</strong>
-            </div>
-            <div class="float-card fc-2">
-              <span class="fc-tag">VIDEO</span>
-              <strong>YouTube Analizi</strong>
-            </div>
-            <div class="float-card fc-3">
-              <span class="fc-tag">AUDIO</span>
-              <strong>Podcast Özet</strong>
-            </div>
-            <div class="float-card fc-4">
-              <span class="fc-tag">REF</span>
-              <strong>Satır İçi Alıntı</strong>
-            </div>
-          </div>
+          <p class="cover-summary" data-stagger="3">
+            PDF, makale, YouTube videosu ve ses kayıtlarını tek defterde analiz eden; bunlardan doğrulanabilir özet, sunum taslağı, zihin haritası, podcast ve özet video üretebilen yapay zeka çalışma ortamı.
+          </p>
+        </div>
+
+        <div class="roster-grid" data-stagger="4">
+          <button class="roster-card accent-nurettin" data-goto="1">
+            <span class="roster-idx">Bölüm 01</span>
+            <strong>Nurettin Yavuz</strong>
+            <p>Nedir, Kapasitesi ve Klasik Yapay Zekalardan Farkı</p>
+          </button>
+          <button class="roster-card accent-duygu" data-goto="3">
+            <span class="roster-idx">Bölüm 02</span>
+            <strong>Duygu Bebek</strong>
+            <p>Desteklenen Kaynaklar, Keşif ve Çalışma Akışı</p>
+          </button>
+          <button class="roster-card accent-haci" data-goto="5">
+            <span class="roster-idx">Bölüm 03</span>
+            <strong>Hacı Muhammet Güleroğlu</strong>
+            <p>Sunum, Zihin Haritası, Sesli ve Video Özet</p>
+          </button>
+          <button class="roster-card accent-irem" data-goto="7">
+            <span class="roster-idx">Bölüm 04</span>
+            <strong>İrem Zülal Şeker</strong>
+            <p>Kullanım Alanları, Gizlilik ve Değerlendirme</p>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLAYT 2: BÖLÜM 1 - NURETTİN YAVUZ ==================== -->
-    <section class="slide" data-speaker="nurettin" data-speaker-label="Nurettin Yavuz">
-      <div class="slide-content split-layout">
-        <div class="split-text">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 01</span>
-            <span class="speaker-tag">Nurettin Yavuz</span>
-          </div>
-
-          <h2 class="slide-heading" data-anim="2">
-            Sadece Sizin Belgelerinizi Bilen <span class="text-gradient">Kişisel Uzman</span>
-          </h2>
-
-          <p class="slide-sub" data-anim="3">
-            NotebookLM, genel internet bilgisini karıştırmak yerine yalnızca yüklediğiniz kaynaklar üzerine odaklanan bir araştırma merkezidir.
-          </p>
-
-          <div class="key-points" data-anim="4">
-            <div class="kp-item">
-              <div class="kp-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              </div>
-              <div>
-                <h3>Tek Dijital Defter</h3>
-                <p>PDF, makale, slayt ve notlarınız tek bir akıllı çalışma alanında birleşir.</p>
-              </div>
-            </div>
-
-            <div class="kp-item">
-              <div class="kp-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              </div>
-              <div>
-                <h3>Kaynak Temelli Akıl Yürütme</h3>
-                <p>Belgeleriniz arasındaki gizli bağlantıları ve ortak noktaları saniyeler içinde çıkarır.</p>
-              </div>
-            </div>
-          </div>
+    <section class="slide" data-chapter="nurettin">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 01 &mdash; Nurettin Yavuz</span>
+          <span class="mono-meta">Temel Mimari</span>
         </div>
 
-        <!-- Sağ: Canlı Veri Akışı Diyagramı -->
-        <div class="split-visual" data-anim="3">
-          <div class="glass-panel pipeline-box">
-            <div class="pipe-column">
-              <div class="pipe-node">
-                <span class="mono-tag">01</span>
-                <span>Ders_Notlari.pdf</span>
+        <div class="editorial-split">
+          <div class="col-copy">
+            <h2 class="section-title" data-stagger="2">
+              NotebookLM nedir ve neden <em>kaynak odaklı</em> çalışır?
+            </h2>
+            <p class="lead-text" data-stagger="3">
+              Google Labs tarafından Gemini yapay zeka modelleri üzerine geliştirilen NotebookLM, internetin tamamını taramak yerine yalnızca sizin yüklediğiniz belgeleri temel alan kişisel bir bilgi çalışma alanıdır.
+            </p>
+
+            <div class="fact-list" data-stagger="4">
+              <div class="fact-item">
+                <span class="fact-label">Kapalı Bilgi Havuzu</span>
+                <p>Yalnızca deftere eklediğiniz dosyalar içinde akıl yürütür; dışarıdan ilgisiz bilgi karıştırmaz.</p>
               </div>
-              <div class="pipe-node">
-                <span class="mono-tag">02</span>
-                <span>Makale_2026.docx</span>
-              </div>
-              <div class="pipe-node">
-                <span class="mono-tag">03</span>
-                <span>Konferans_Videosu</span>
+              <div class="fact-item">
+                <span class="fact-label">Çoklu Belge Sentezi</span>
+                <p>Farklı makale, ders notu ve videolar arasındaki ortak noktaları ve çelişkileri tek soruda birleştirir.</p>
               </div>
             </div>
+          </div>
 
-            <div class="pipe-flow" aria-hidden="true">
-              <div class="flow-line"><span></span></div>
-              <div class="flow-line"><span></span></div>
-              <div class="flow-line"><span></span></div>
-            </div>
-
-            <div class="pipe-hub">
-              <div class="hub-ring"></div>
-              <strong>NotebookLM</strong>
-              <span>Kaynak Analizi</span>
-            </div>
-
-            <div class="pipe-flow" aria-hidden="true">
-              <div class="flow-line"><span></span></div>
-            </div>
-
-            <div class="pipe-output">
-              <span class="out-badge">Doğrulanmış Çıktı</span>
-              <strong>Özet, Soru-Cevap ve Kaynaklı Bilgi</strong>
+          <div class="col-visual" data-stagger="3">
+            <div class="metrics-stack">
+              <div class="metric-card">
+                <span class="metric-value">50</span>
+                <div class="metric-body">
+                  <strong>Defter Başına Kaynak</strong>
+                  <p>Ücretsiz sürümde tek deftere 50, Pro sürümde 300'e kadar ayrı kaynak eklenebilir.</p>
+                </div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">500K</span>
+                <div class="metric-body">
+                  <strong>Kaynak Başına Kelime</strong>
+                  <p>Her bir kaynak 500.000 kelimeye kadar uzun kitap, tez veya rapor içerebilir.</p>
+                </div>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">25M</span>
+                <div class="metric-body">
+                  <strong>Toplam Analiz Kapasitesi</strong>
+                  <p>Tek bir çalışma defterinde milyonlarca kelime aynı anda çapraz sorgulanabilir.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -233,56 +161,74 @@
     </section>
 
     <!-- ==================== SLAYT 3: BÖLÜM 1 - NURETTİN YAVUZ ==================== -->
-    <section class="slide" data-speaker="nurettin" data-speaker-label="Nurettin Yavuz">
-      <div class="slide-content split-layout">
-        <div class="split-text">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 01</span>
-            <span class="speaker-tag">Nurettin Yavuz</span>
-          </div>
-
-          <h2 class="slide-heading" data-anim="2">
-            Tahmin Değil, <span class="text-gradient">Kanıtlı Cevap</span>
-          </h2>
-
-          <p class="slide-sub" data-anim="3">
-            Standart sohbet botları genel internetten tahmin yürütürken, NotebookLM her cümlesini doğrudan kaynak numaralarıyla kanıtlar.
-          </p>
-
-          <div class="diff-pills" data-anim="4">
-            <div class="diff-row bad">
-              <span class="diff-badge">Klasik Botlar</span>
-              <p>Genel internet verisi &bull; Halüsinasyon riski &bull; Kaynaksız yanıt</p>
-            </div>
-            <div class="diff-row good">
-              <span class="diff-badge">NotebookLM</span>
-              <p>Yalnızca sizin belgeleriniz &bull; Sıfıra yakın hata &bull; Tıklanabilir alıntı</p>
-            </div>
-          </div>
+    <section class="slide" data-chapter="nurettin">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 01 &mdash; Nurettin Yavuz</span>
+          <span class="mono-meta">Doğrulanabilirlik</span>
         </div>
 
-        <!-- Sağ: İnteraktif Alıntı (Citation) Önizlemesi -->
-        <div class="split-visual" data-anim="4">
-          <div class="glass-panel chat-mockup">
-            <div class="mockup-bar">
-              <span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span>
-              <span class="mockup-title">Canlı Kaynak Doğrulama (Alıntılara tıklayın)</span>
-            </div>
+        <h2 class="section-title" data-stagger="2">
+          Klasik sohbet botlarından farkı: <em>Satır içi kanıt</em>
+        </h2>
 
-            <div class="mock-question">
-              "Yüklediğim makalelere göre verimlilik artışı hangi alanlarda görülüyor?"
-            </div>
+        <div class="editorial-split align-start">
+          <div class="col-copy" data-stagger="3">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Özellik</th>
+                  <th>Klasik Sohbet Botları</th>
+                  <th>NotebookLM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bilgi Kaynağı</td>
+                  <td>Genel internet eğitimi</td>
+                  <td><strong>Yalnızca sizin belgeleriniz</strong></td>
+                </tr>
+                <tr>
+                  <td>Halüsinasyon Riski</td>
+                  <td>Kaynak dışı tahmin yapabilir</td>
+                  <td><strong>En düşük seviyede</strong></td>
+                </tr>
+                <tr>
+                  <td>Referans Gösterimi</td>
+                  <td>Genellikle kaynaksız yanıt</td>
+                  <td><strong>Tıklanabilir satır içi alıntı</strong></td>
+                </tr>
+                <tr>
+                  <td>Çalışma Düzeni</td>
+                  <td>Tekil sohbet penceresi</td>
+                  <td><strong>Kalıcı proje defterleri</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-            <div class="mock-answer">
-              Belgeleriniz iki temel alana dikkat çekiyor: Uzun doküman taramasında süre %60 oranında azalıyor
-              <button class="cite-btn active" data-cite="1">1</button>
-              ve ekip içi bilgi paylaşımı tek merkezde toplandığı için hata oranı düşüyor
-              <button class="cite-btn" data-cite="2">2</button>.
-            </div>
+          <div class="col-visual" data-stagger="4">
+            <div class="notebook-sheet">
+              <div class="sheet-bar">
+                <span class="sheet-title">Canlı Alıntı Mantığı</span>
+                <span class="sheet-hint">Numaralara tıklayın</span>
+              </div>
 
-            <div class="cite-preview" id="cite-preview">
-              <span class="cite-source-name" id="cite-source-name">Kaynak [1] &bull; Arastirma_Raporu.pdf (Sayfa 14)</span>
-              <p id="cite-source-text">"Otomatik kaynak özetleme kullanan ekipler, literatür ve belge inceleme süresini ortalama %60 kısalttı."</p>
+              <div class="sheet-query">
+                Soru: "Yüklediğim raporlarda en belirgin zaman kazancı nerede?"
+              </div>
+
+              <div class="sheet-response">
+                Belgeler iki ana kazanımı vurguluyor: İlk olarak uzun rapor ve makale taraması %60 oranında hızlanıyor
+                <button class="cite-tag active" data-cite="1">1</button>.
+                İkinci olarak toplantı ve video kayıtlarının otomatik özetlenmesi ekip içi tekrarları azaltıyor
+                <button class="cite-tag" data-cite="2">2</button>.
+              </div>
+
+              <div class="sheet-source">
+                <span class="source-ref" id="cite-ref">Kaynak [1] &mdash; Verimlilik_Raporu.pdf, Sayfa 14</span>
+                <p id="cite-quote">"Kaynak tabanlı yapay zeka asistanları kullanan ekipler, belge okuma ve literatür tarama süresini ortalama %60 kısalttı."</p>
+              </div>
             </div>
           </div>
         </div>
@@ -290,151 +236,160 @@
     </section>
 
     <!-- ==================== SLAYT 4: BÖLÜM 2 - DUYGU BEBEK ==================== -->
-    <section class="slide" data-speaker="duygu" data-speaker-label="Duygu Bebek">
-      <div class="slide-content stack-layout">
-        <div class="top-heading-block">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 02</span>
-            <span class="speaker-tag">Duygu Bebek</span>
-          </div>
-          <h2 class="slide-heading" data-anim="2">
-            Her Format <span class="text-gradient">Tek Defterde</span> Buluşur
-          </h2>
+    <section class="slide" data-chapter="duygu">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 02 &mdash; Duygu Bebek</span>
+          <span class="mono-meta">Girdi Formatları</span>
         </div>
 
-        <!-- Asimetrik Bento Grid -->
-        <div class="bento-grid" data-anim="3">
-          <article class="bento-card bento-large spotlight-card">
-            <div class="bento-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <span class="bento-kicker">Dokümanlar</span>
-            <h3>PDF, Kitap Bölümleri ve Ders Slaytları</h3>
-            <p>Yüzlerce sayfalık PDF dosyalarını ve kopyalanmış metinleri saniyeler içinde tarayıp anlamlandırır.</p>
+        <h2 class="section-title" data-stagger="2">
+          Hangi kaynakları okur ve <em>nasıl yeni kaynak bulur?</em>
+        </h2>
+
+        <div class="format-grid" data-stagger="3">
+          <article class="paper-card">
+            <span class="card-index">01</span>
+            <h3>PDF ve Metin Dosyaları</h3>
+            <p>Akademik makaleler, e-kitaplar, ders notları, Markdown ve kopyalanmış metinler.</p>
           </article>
 
-          <article class="bento-card spotlight-card">
-            <div class="bento-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-            </div>
-            <span class="bento-kicker">Video</span>
+          <article class="paper-card">
+            <span class="card-index">02</span>
+            <h3>Google Docs &amp; Slides</h3>
+            <p>Google Drive'daki doküman ve sunumlar doğrudan bağlanır; güncellendiğinde tek tıkla senkronize edilir.</p>
+          </article>
+
+          <article class="paper-card">
+            <span class="card-index">03</span>
             <h3>YouTube Videoları</h3>
-            <p>Video linkini yapıştırmanız yeterli; konuşma metnini otomatik analiz eder.</p>
+            <p>Video linki eklendiğinde konuşma dökümü otomatik çıkarılır; saatlik ders veya seminerler saniyeler içinde sorgulanır.</p>
           </article>
 
-          <article class="bento-card spotlight-card">
-            <div class="bento-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-            </div>
-            <span class="bento-kicker">Ses</span>
+          <article class="paper-card">
+            <span class="card-index">04</span>
             <h3>Ses Kayıtları (MP3 / WAV)</h3>
-            <p>Ders veya toplantı kayıtlarını yazıya dökmeden doğrudan sorgulayabilirsiniz.</p>
+            <p>Sınıf içi ders kayıtları, röportajlar ve toplantı sesleri doğrudan yazılı bilgi kaynağına dönüşür.</p>
           </article>
 
-          <article class="bento-card spotlight-card">
-            <div class="bento-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <span class="bento-kicker">Web &amp; Bulut</span>
-            <h3>Web Siteleri ve Google Drive</h3>
-            <p>Google Docs, Slides ve web makale linkleri tek tıkla deftere bağlanır.</p>
+          <article class="paper-card">
+            <span class="card-index">05</span>
+            <h3>Web Siteleri ve Makale Linkleri</h3>
+            <p>Herhangi bir web sayfasının adresi eklenerek güncel içerikler deftere dahil edilir.</p>
+          </article>
+
+          <article class="paper-card highlight-card">
+            <span class="card-index">YENİ</span>
+            <h3>Kaynak Keşfetme (Discover Sources)</h3>
+            <p>Elinizde belge yoksa bile sadece konuyu yazmanız yeterli; NotebookLM web'den ilgili güvenilir kaynakları bulup deftere ekler.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLAYT 5: BÖLÜM 2 - DUYGU BEBEK ==================== -->
-    <section class="slide" data-speaker="duygu" data-speaker-label="Duygu Bebek">
-      <div class="slide-content stack-layout">
-        <div class="top-heading-block">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 02</span>
-            <span class="speaker-tag">Duygu Bebek</span>
-          </div>
-          <h2 class="slide-heading" data-anim="2">
-            3 Adımda <span class="text-gradient">Sıfırdan Uzmanlığa</span>
-          </h2>
-          <p class="slide-sub" data-anim="3">Karmaşık kurulum veya teknik bilgi gerektirmez; tarayıcıdan anında başlanır.</p>
+    <section class="slide" data-chapter="duygu">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 02 &mdash; Duygu Bebek</span>
+          <span class="mono-meta">Çalışma Akışı</span>
         </div>
 
-        <div class="timeline-track" data-anim="4">
-          <div class="timeline-connector" aria-hidden="true"></div>
+        <h2 class="section-title" data-stagger="2">
+          Defter içinde <em>3 adımlı</em> çalışma döngüsü
+        </h2>
+        <p class="lead-text" data-stagger="3">
+          NotebookLM ekranı üç sütundan oluşur: Sol sütunda kaynaklarınız, ortada soru-cevap sohbeti, sağda ise Stüdyo üretim araçları yer alır.
+        </p>
 
-          <div class="timeline-step spotlight-card">
-            <div class="step-orb">01</div>
-            <h3>Defter Oluştur</h3>
-            <p>Google hesabınızla giriş yapın ve konunuza özel temiz bir çalışma alanı açın.</p>
+        <div class="workflow-grid" data-stagger="4">
+          <div class="workflow-step">
+            <div class="wf-head">
+              <span class="wf-num">01</span>
+              <span class="wf-zone">Sol Panel: Kaynaklar</span>
+            </div>
+            <h3>Yükle ve Filtrele</h3>
+            <p>Tüm belgelerinizi yükleyin. İsterseniz sohbet sırasında yalnızca seçtiğiniz 2-3 kaynağın kullanılmasını kutucuklarla belirleyebilirsiniz.</p>
           </div>
 
-          <div class="timeline-step spotlight-card">
-            <div class="step-orb">02</div>
-            <h3>Kaynakları Yükle</h3>
-            <p>PDF, YouTube, web linki veya ses kayıtlarını sürükleyip tek seferde ekleyin.</p>
+          <div class="workflow-step">
+            <div class="wf-head">
+              <span class="wf-num">02</span>
+              <span class="wf-zone">Orta Panel: Sohbet</span>
+            </div>
+            <h3>Soru Sor ve Sentezle</h3>
+            <p>Belgeler arası karşılaştırma yapın, özet isteyin, örnek çıkarın. Her cevap ilgili belgedeki kesin referansla gelir.</p>
           </div>
 
-          <div class="timeline-step spotlight-card">
-            <div class="step-orb">03</div>
-            <h3>Sor, Karşılaştır, Üret</h3>
-            <p>Sohbet edin, belgeler arası bağ kurun ve beğendiğiniz yanıtları not olarak sabitleyin.</p>
+          <div class="workflow-step">
+            <div class="wf-head">
+              <span class="wf-num">03</span>
+              <span class="wf-zone">Sağ Panel: Stüdyo</span>
+            </div>
+            <h3>Üret ve Kaynağa Dönüştür</h3>
+            <p>Beğendiğiniz yanıtları not olarak sabitleyin; isterseniz oluşturduğunuz notları tek tıkla yeni bir kaynak dosyasına dönüştürün.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLAYT 6: BÖLÜM 3 - HACI MUHAMMET GÜLEROĞLU ==================== -->
-    <section class="slide" data-speaker="haci" data-speaker-label="Hacı Muhammet Güleroğlu">
-      <div class="slide-content stack-layout">
-        <div class="top-heading-block">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 03</span>
-            <span class="speaker-tag">Hacı Muhammet Güleroğlu</span>
-          </div>
-          <h2 class="slide-heading" data-anim="2">
-            Tek Tıkla <span class="text-gradient">Akıllı Üretim Stüdyosu</span>
-          </h2>
+    <section class="slide" data-chapter="haci">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 03 &mdash; Hacı Muhammet Güleroğlu</span>
+          <span class="mono-meta">Stüdyo Üretim Araçları</span>
         </div>
 
-        <!-- İnteraktif Studio Vitrin Paneli -->
-        <div class="studio-showcase" data-anim="3">
-          <div class="studio-menu" role="tablist" aria-label="NotebookLM Stüdyo Araçları">
-            <button class="studio-tab active" data-studio="guide" role="tab">
-              <span class="st-num">01</span>
+        <h2 class="section-title" data-stagger="2">
+          Sadece özetlemez; <em>sunum, rehber ve zihin haritası</em> üretir
+        </h2>
+
+        <div class="studio-layout" data-stagger="3">
+          <div class="studio-list" role="tablist" aria-label="Üretim özellikleri">
+            <button class="st-item active" data-tool="slides" role="tab">
+              <span class="st-idx">01</span>
               <div>
-                <strong>Çalışma Rehberi</strong>
-                <span>Sınav soruları ve kavram sözlüğü</span>
+                <strong>Sunum ve Slayt Taslağı</strong>
+                <span>Belgelerden doğrudan slayt akışı çıkarma</span>
               </div>
             </button>
-            <button class="studio-tab" data-studio="brief" role="tab">
-              <span class="st-num">02</span>
+            <button class="st-item" data-tool="mindmap" role="tab">
+              <span class="st-idx">02</span>
               <div>
-                <strong>Brifing Dokümanı</strong>
-                <span>Yönetici özeti ve ana fikirler</span>
+                <strong>İnteraktif Zihin Haritası (Mind Map)</strong>
+                <span>Kavramları tıklanabilir dallara ayırma</span>
               </div>
             </button>
-            <button class="studio-tab" data-studio="faq" role="tab">
-              <span class="st-num">03</span>
+            <button class="st-item" data-tool="study" role="tab">
+              <span class="st-idx">03</span>
               <div>
-                <strong>Sık Sorulan Sorular</strong>
-                <span>Otomatik soru-cevap seti</span>
+                <strong>Çalışma Rehberi ve Sınav Soruları</strong>
+                <span>Test soruları, kısa cevaplar ve kavram sözlüğü</span>
               </div>
             </button>
-            <button class="studio-tab" data-studio="timeline" role="tab">
-              <span class="st-num">04</span>
+            <button class="st-item" data-tool="brief" role="tab">
+              <span class="st-idx">04</span>
               <div>
-                <strong>Zaman Çizelgesi &amp; Zihin Haritası</strong>
-                <span>Kronoloji ve görsel kavram haritası</span>
+                <strong>Brifing Dokümanı ve Zaman Çizelgesi</strong>
+                <span>Yönetici özeti, SSS ve kronolojik olay akışı</span>
               </div>
             </button>
           </div>
 
-          <div class="glass-panel studio-preview" id="studio-preview">
-            <span class="preview-kicker" id="studio-kicker">OTOMATİK ÇIKTI ÖNİZLEMESİ</span>
-            <h3 id="studio-title">Çalışma Rehberi (Study Guide)</h3>
-            <p id="studio-desc">Yüklediğiniz tüm ders notlarından tek tıklamayla kısa cevaplı sınav soruları, deneme soruları ve temel kavramlar sözlüğü üretir.</p>
-            <div class="preview-tags" id="studio-tags">
-              <span>10 Örnek Sınav Sorusu</span>
-              <span>Anahtar Kavramlar</span>
-              <span>Cevap Anahtarı</span>
+          <div class="studio-detail" id="studio-detail">
+            <span class="detail-kicker" id="tool-kicker">SUNUM HAZIRLAMA</span>
+            <h3 id="tool-title">Sunum ve Slayt Taslağı Oluşturma</h3>
+            <p id="tool-desc">
+              Yüklediğiniz rapor, makale veya ders notlarını analiz ederek bölüm başlıklarını, her slaytta yer alacak ana maddeleri ve anlatım sırasını saniyeler içinde hazırlar.
+            </p>
+            <div class="detail-output" id="tool-example">
+              <span class="output-label">Örnek Çıktı Yapısı</span>
+              <ul id="tool-points">
+                <li>Slayt başlıkları ve alt konu dağılımı</li>
+                <li>Her slayt için 3-4 vurucu özet madde</li>
+                <li>Kaynak belgelerden seçilmiş kanıt ve veriler</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -442,173 +397,137 @@
     </section>
 
     <!-- ==================== SLAYT 7: BÖLÜM 3 - HACI MUHAMMET GÜLEROĞLU ==================== -->
-    <section class="slide" data-speaker="haci" data-speaker-label="Hacı Muhammet Güleroğlu">
-      <div class="slide-content split-layout">
-        <div class="split-text">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 03</span>
-            <span class="speaker-tag">Hacı Muhammet Güleroğlu</span>
-          </div>
-
-          <h2 class="slide-heading" data-anim="2">
-            Belgelerinizi <span class="text-gradient">Podcast Gibi Dinleyin</span>
-          </h2>
-
-          <p class="slide-sub" data-anim="3">
-            Audio Overview (Sesli Özet), yazılı dokümanlarınızı iki yapay zeka sunucusunun karşılıklı tartıştığı doğal bir ses kaydına dönüştürür.
-          </p>
-
-          <div class="key-points" data-anim="4">
-            <div class="kp-item">
-              <div class="kp-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-              </div>
-              <div>
-                <h3>Yolda ve Hareket Halinde Öğrenme</h3>
-                <p>Uzun PDF'leri okumaya vakit olmadığında kulaklıkla dinleyerek konuyu kavrayın.</p>
-              </div>
-            </div>
-
-            <div class="kp-item">
-              <div class="kp-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <div>
-                <h3>Etkileşimli Sohbet Modu</h3>
-                <p>Dinlerken yayına katılıp sunuculara kendi sorunuzu anında yöneltebilirsiniz.</p>
-              </div>
-            </div>
-          </div>
+    <section class="slide" data-chapter="haci">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 03 &mdash; Hacı Muhammet Güleroğlu</span>
+          <span class="mono-meta">Multimedya Üretimi</span>
         </div>
 
-        <!-- Sağ: Canlı Podcast Oynatıcı Mockup -->
-        <div class="split-visual" data-anim="3">
-          <div class="glass-panel podcast-card">
-            <div class="podcast-top">
-              <span class="live-pill"><span class="pulse-dot"></span> AUDIO OVERVIEW</span>
-              <span class="mono-tag">08:42</span>
-            </div>
+        <h2 class="section-title" data-stagger="2">
+          Belgeleri <em>Podcast'e ve Özet Videoya</em> dönüştürme
+        </h2>
 
-            <div class="podcast-hosts">
-              <div class="host-pill speaking">
-                <span class="host-avatar">A</span>
-                <span>Yapay Zeka Sunucu 1</span>
-              </div>
-              <div class="host-pill">
-                <span class="host-avatar">B</span>
-                <span>Yapay Zeka Sunucu 2</span>
+        <div class="media-compare" data-stagger="3">
+          <!-- Sol: Audio Overview -->
+          <article class="media-card">
+            <div class="media-top">
+              <span class="media-badge">Sesli Özet &bull; Audio Overview</span>
+              <div class="mini-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
 
-            <div class="visualizer" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span><span></span>
+            <h3>İki Sunuculu Podcast Formatı</h3>
+            <p>
+              Yüklediğiniz PDF, makale veya ders notlarını iki yapay zeka sunucusunun karşılıklı tartıştığı, örnekler verdiği doğal bir ses yayınına dönüştürür.
+            </p>
+
+            <ul class="media-bullets">
+              <li><strong>Türkçe Dahil 50+ Dil:</strong> Yabancı kaynakları bile Türkçe podcast olarak dinleyebilirsiniz.</li>
+              <li><strong>Etkileşimli Katılım (Interactive Mode):</strong> Dinlerken yayını durdurup sunuculara sesli soru yöneltebilirsiniz.</li>
+              <li><strong>Özelleştirme:</strong> Süre ve odaklanılacak alt konu önceden belirlenebilir.</li>
+            </ul>
+          </article>
+
+          <!-- Sağ: Video Overview -->
+          <article class="media-card">
+            <div class="media-top">
+              <span class="media-badge">Video Özet &bull; Video Overview</span>
+              <span class="video-pill" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>SLAYT + ANLATIM</span>
+              </span>
             </div>
 
-            <div class="podcast-progress">
-              <div class="pp-bar"><span></span></div>
-              <div class="pp-times">
-                <span>03:18</span>
-                <span>Ders_Notlari_Ozeti.wav</span>
-                <span>08:42</span>
-              </div>
-            </div>
-          </div>
+            <h3>Görsel ve Anlatımlı Kısa Özet Video</h3>
+            <p>
+              Yalnızca sesle kalmaz; yüklediğiniz kaynaklardaki önemli kavramları, tabloları ve alıntıları görsel slaytlar eşliğinde anlatan bir özet video üretir.
+            </p>
+
+            <ul class="media-bullets">
+              <li><strong>Görsel Öğrenme:</strong> Karmaşık süreçleri ve verileri ekranda şema ve başlıklarla özetler.</li>
+              <li><strong>Otomatik Görsel Seçimi:</strong> Belgelerinizdeki ilgili alıntıları ve kilit noktaları video karelerine yerleştirir.</li>
+              <li><strong>Hızlı Paylaşım:</strong> Sunum öncesi ön hazırlık veya ekip bilgilendirmesi için doğrudan izlenebilir.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLAYT 8: BÖLÜM 4 - İREM ZÜLAL ŞEKER ==================== -->
-    <section class="slide" data-speaker="irem" data-speaker-label="İrem Zülal Şeker">
-      <div class="slide-content stack-layout">
-        <div class="top-heading-block">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 04</span>
-            <span class="speaker-tag">İrem Zülal Şeker</span>
-          </div>
-          <h2 class="slide-heading" data-anim="2">
-            Kimler, <span class="text-gradient">Nerede Kullanıyor?</span>
-          </h2>
+    <section class="slide" data-chapter="irem">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 04 &mdash; İrem Zülal Şeker</span>
+          <span class="mono-meta">Pratik Kullanım</span>
         </div>
 
-        <div class="showcase-3" data-anim="3">
-          <article class="glass-panel role-card spotlight-card">
-            <div class="role-top">
-              <div class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              </div>
-              <span class="mono-tag">EĞİTİM</span>
-            </div>
+        <h2 class="section-title" data-stagger="2">
+          Gerçek hayatta <em>kim, nasıl</em> yararlanır?
+        </h2>
+
+        <div class="usecase-grid" data-stagger="3">
+          <article class="usecase-card">
+            <span class="uc-tag">Eğitim</span>
             <h3>Öğrenciler</h3>
-            <p>Tüm dönem slaytlarını ve ders PDF'lerini tek deftere yükleyip sınav öncesi özet ve pratik soru çıkarır.</p>
-            <div class="role-example">Örnek: 80 sayfalık vize notundan 5 dakikada tekrar rehberi</div>
+            <p>Dönem boyunca biriken ders slaytlarını, PDF'leri ve YouTube ders videolarını tek defterde toplar.</p>
+            <div class="uc-scenario">
+              <strong>Somut Kullanım:</strong> Sınav öncesi Çalışma Rehberi, Zihin Haritası ve yolda dinlemek için Türkçe Sesli Özet çıkarma.
+            </div>
           </article>
 
-          <article class="glass-panel role-card spotlight-card">
-            <div class="role-top">
-              <div class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              </div>
-              <span class="mono-tag">AKADEMİ</span>
-            </div>
+          <article class="usecase-card">
+            <span class="uc-tag">Akademi</span>
             <h3>Araştırmacılar</h3>
-            <p>Onlarca makaleyi aynı anda tarar, ortak bulguları ve çelişen noktaları kaynak belirterek karşılaştırır.</p>
-            <div class="role-example">Örnek: 15 makalenin ortak literatür tablosunu oluşturma</div>
+            <p>Onlarca İngilizce veya Türkçe makaleyi aynı anda yükleyip ortak yöntem ve bulguları çapraz inceler.</p>
+            <div class="uc-scenario">
+              <strong>Somut Kullanım:</strong> 20 makale arasında "hangi çalışma hangi sonucu buldu?" sorusuna sayfa numaralı yanıt alma.
+            </div>
           </article>
 
-          <article class="glass-panel role-card spotlight-card">
-            <div class="role-top">
-              <div class="bento-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              </div>
-              <span class="mono-tag">PROFESYONEL</span>
+          <article class="usecase-card">
+            <span class="uc-tag">İş Dünyası</span>
+            <h3>Ekipler ve Uzmanlar</h3>
+            <p>Toplantı ses kayıtları, proje şartnameleri ve yıllık raporları hızlıca aksiyon planına dönüştürür.</p>
+            <div class="uc-scenario">
+              <strong>Somut Kullanım:</strong> 1 saatlik toplantı kaydından yönetici brifingi, görev listesi ve sunum taslağı üretme.
             </div>
-            <h3>İş Dünyası</h3>
-            <p>Uzun proje raporlarını, sözleşmeleri ve toplantı kayıtlarını aksiyon maddelerine dönüştürür.</p>
-            <div class="role-example">Örnek: 1 saatlik toplantı sesinden karar listesi çıkarma</div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLAYT 9: BÖLÜM 4 - İREM ZÜLAL ŞEKER ==================== -->
-    <section class="slide" data-speaker="irem" data-speaker-label="İrem Zülal Şeker">
-      <div class="slide-content stack-layout">
-        <div class="top-heading-block">
-          <div class="section-header" data-anim="1">
-            <span class="chapter-badge">Bölüm 04</span>
-            <span class="speaker-tag">İrem Zülal Şeker</span>
-          </div>
-          <h2 class="slide-heading" data-anim="2">
-            Güçlü Yönler ve <span class="text-gradient">Dikkat Edilecekler</span>
-          </h2>
+    <section class="slide" data-chapter="irem">
+      <div class="slide-frame">
+        <div class="slide-head" data-stagger="1">
+          <span class="chapter-pill">Bölüm 04 &mdash; İrem Zülal Şeker</span>
+          <span class="mono-meta">Erişim, Gizlilik ve Sınırlar</span>
         </div>
 
-        <div class="balance-grid" data-anim="3">
-          <div class="glass-panel balance-col col-pro">
-            <div class="col-head">
-              <span class="col-indicator pro"></span>
-              <h3>Öne Çıkan Avantajlar</h3>
-            </div>
-            <ul>
-              <li><strong>Ücretsiz Erişim:</strong> Google hesabı olan herkes hemen kullanmaya başlayabilir.</li>
-              <li><strong>Yüksek Güvenilirlik:</strong> Yalnızca kaynaklara dayalı çalıştığı için bilgi kirliliğini önler.</li>
-              <li><strong>Veri Gizliliği:</strong> Yüklenen kişisel belgeler genel yapay zeka modelini eğitmek için kullanılmaz.</li>
-              <li><strong>Ciddi Zaman Tasarrufu:</strong> Saatler süren belge okuma ve özetleme işini dakikalara indirir.</li>
+        <h2 class="section-title" data-stagger="2">
+          Güçlü yönler, gizlilik ve <em>dikkat edilmesi gerekenler</em>
+        </h2>
+
+        <div class="dual-columns" data-stagger="3">
+          <div class="dual-box">
+            <h3>Öne Çıkan Avantajlar</h3>
+            <ul class="editorial-list">
+              <li><strong>Ücretsiz Başlangıç:</strong> Standart Google hesabıyla ücretsiz kullanılır; yoğun kullanım için NotebookLM Plus/Pro seçeneği vardır.</li>
+              <li><strong>Veri Gizliliği:</strong> Google, yüklenen kişisel kaynakların ve sohbetlerin genel yapay zeka modellerini eğitmek için kullanılmadığını belirtir.</li>
+              <li><strong>Ekip Paylaşımı:</strong> Hazırlanan defterler bağlantı ile ekip arkadaşlarıyla paylaşılabilir.</li>
+              <li><strong>Çoklu Çıktı:</strong> Tek kaynaktan hem metin, hem zihin haritası, hem sesli hem de video özet alınabilir.</li>
             </ul>
           </div>
 
-          <div class="glass-panel balance-col col-con">
-            <div class="col-head">
-              <span class="col-indicator con"></span>
-              <h3>Sınırlar ve Dikkat Noktaları</h3>
-            </div>
-            <ul>
-              <li><strong>Kaynak Kalitesine Bağımlılık:</strong> Eksik veya hatalı belge yüklenirse yanıtlar da bundan etkilenir.</li>
-              <li><strong>Çevrimiçi Çalışma:</strong> Bulut tabanlı olduğu için aktif internet bağlantısı gerektirir.</li>
-              <li><strong>Hassas Veriler:</strong> Çok gizli kurumsal veya kişisel belgelerde güvenlik politikalarına dikkat edilmelidir.</li>
-              <li><strong>Son Kontrol Şartı:</strong> Akademik ve kritik çalışmalarda son doğrulama her zaman kullanıcıya aittir.</li>
+          <div class="dual-box muted-surface">
+            <h3>Sınırlar ve Dikkat Noktaları</h3>
+            <ul class="editorial-list">
+              <li><strong>Kaynak Kalitesine Bağlılık:</strong> Deftere eksik veya hatalı belge yüklenirse üretilen özetler de o hatayı yansıtır.</li>
+              <li><strong>Çevrimiçi Gereksinim:</strong> Bulut tabanlı çalıştığı için aktif internet bağlantısı gerekir.</li>
+              <li><strong>Gizli Kurumsal Veriler:</strong> Çok hassas kişisel veya ticari sır içeren belgelerde kurum politikalarına uyulmalıdır.</li>
+              <li><strong>İnsan Denetimi:</strong> Akademik tez ve kritik raporlarda nihai doğrulama her zaman kullanıcıya aittir.</li>
             </ul>
           </div>
         </div>
@@ -616,49 +535,55 @@
     </section>
 
     <!-- ==================== SLAYT 10: KAPANIŞ ==================== -->
-    <section class="slide" data-speaker="irem" data-speaker-label="İrem Zülal Şeker">
-      <div class="slide-content closing-center">
-        <div class="eyebrow-tag" data-anim="1">
-          <span class="pulse-dot"></span>
-          <span>Sunum Sonu &bull; Teşekkürler</span>
+    <section class="slide" data-chapter="irem">
+      <div class="slide-frame closing-frame">
+        <div class="cover-top" data-stagger="1">
+          <span class="kicker">Özet ve Kapanış</span>
+          <span class="mono-meta">10 / 10</span>
         </div>
 
-        <h2 class="closing-title" data-anim="2">
-          Bilgi Yığınından <span class="text-gradient">Anlamlı İçgörüye</span>
-        </h2>
-
-        <p class="closing-sub" data-anim="3">
-          NotebookLM, okuma ve araştırma sürecini hızlandıran yeni nesil dijital çalışma arkadaşımız.
-        </p>
-
-        <div class="closing-roster" data-anim="4">
-          <div class="roster-pill is-nurettin"><span class="pill-dot"></span> Nurettin Yavuz</div>
-          <div class="roster-pill is-duygu"><span class="pill-dot"></span> Duygu Bebek</div>
-          <div class="roster-pill is-haci"><span class="pill-dot"></span> Hacı Muhammet Güleroğlu</div>
-          <div class="roster-pill is-irem"><span class="pill-dot"></span> İrem Zülal Şeker</div>
+        <div class="closing-body">
+          <h2 class="display-title" data-stagger="2">
+            Daha az arama,<br>
+            <em>daha derin anlama.</em>
+          </h2>
+          <p class="cover-summary" data-stagger="3">
+            NotebookLM; belgelerinizi yalnızca saklayan değil, onları kaynaklı yanıtlar, sunum taslakları, zihin haritaları, podcast ve özet videolarla yaşayan bilgiye dönüştüren yeni nesil bir çalışma platformudur.
+          </p>
         </div>
 
-        <p class="closing-qa" data-anim="5">Dinlediğiniz için teşekkür ederiz. Sorularınız varsa alabiliriz.</p>
+        <div class="closing-footer" data-stagger="4">
+          <div class="team-line">
+            <span>Nurettin Yavuz</span>
+            <span>Duygu Bebek</span>
+            <span>Hacı Muhammet Güleroğlu</span>
+            <span>İrem Zülal Şeker</span>
+          </div>
+          <p class="thanks-note">Dinlediğiniz için teşekkür ederiz. Sorularınızı alabiliriz.</p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Alt Yüzen Kontrol Kapsülü (Floating Dock) -->
-  <footer class="floating-dock">
-    <button class="dock-btn" id="btn-prev" aria-label="Önceki slayt">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"/>
-      </svg>
-    </button>
+  <!-- Alt Minimal Navigasyon -->
+  <footer class="bottom-nav">
+    <div class="nav-hint">Klavye: Sol / Sağ Ok &bull; F: Tam Ekran</div>
 
-    <div class="dock-dots" id="dock-dots" aria-label="Slayt göstergesi"></div>
-
-    <button class="dock-btn dock-next" id="btn-next" aria-label="Sonraki slayt">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
-    </button>
+    <div class="nav-actions">
+      <button class="nav-btn" id="btn-prev" aria-label="Önceki slayt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>Önceki</span>
+      </button>
+      <button class="nav-btn primary" id="btn-next" aria-label="Sonraki slayt">
+        <span>Sonraki</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
   </footer>
 
   <script src="script.js"></script>
